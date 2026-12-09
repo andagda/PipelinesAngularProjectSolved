@@ -16,6 +16,7 @@
   * [:camera: Screenshots](#camera-screenshots)
   * [:signal\_strength: Technologies](#signal_strength-technologies)
   * [:floppy\_disk: Setup](#floppy_disk-setup)
+  * [:white\_check\_mark: Testing](#white_check_mark-testing)
   * [:computer: Code Examples](#computer-code-examples)
   * [:cool: Features](#cool-features)
   * [:clipboard: Status \& To-Do List](#clipboard-status--to-do-list)
@@ -45,6 +46,29 @@
 * Run `npm i` to install dependencies.
 * Run `ng serve` for a dev server.
 * Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+
+## :white_check_mark: Testing
+
+End-to-end tests use [Playwright](https://playwright.dev/) and live in `e2e/playwright/tests` (`home.spec.ts`, `about.spec.ts`). They run on Chromium, Firefox and WebKit.
+
+* Tests are tagged `@pr-validation` or `@post-pr-validation` so subsets can be selected with `--grep`.
+* CI (`.github/workflows/main.yml` and `post-main.yml`) starts the app and runs `npm run test`, then uploads the test results as an artifact.
+* Reports are written to `test-results/results.xml` (JUnit) and `playwright-report/` (HTML).
+
+### Run locally
+
+1. Install dependencies and browsers: `npm i` then `npx playwright install`
+2. Start the app: `ng serve` (runs on `http://localhost:4200/`)
+3. In another terminal, set the `URL` environment variable (required) and run the tests:
+
+```powershell
+$env:URL = "http://localhost:4200/"
+npm run test
+```
+
+* Run only tagged tests: `npx playwright test e2e/playwright/tests --grep @pr-validation`
+* Open the HTML report: `npx playwright show-report`
+* One-step alternative: run `./build-and-test.ps1` (installs, starts the app, runs the tests, stops the app).
 
 ## :computer: Code Examples
 
